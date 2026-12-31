@@ -106,11 +106,26 @@ Why so many power pins? Thousands of parts can change at the same moment, and ea
 
 **The pins are in four groups, called banks.** All pins in one bank share the same output power, so one bank cannot give 3.3 V and 1.8 V at the same time. On our board you do not have to think about it: use 3.3 V.
 
-## How does the chip remember your design?
+## How does the design get into the chip, and stay there?
 
 What is written in the tables, and which switches are on: all of this is kept in a memory called the **configuration**. The `.bit` file is exactly this information.
 
-This memory **is lost when the power goes off**. So the board has a small flash chip that keeps your design, and the USB chip loads it again when you turn the board on.
+In our chip this memory is temporary: **it is lost when the power goes off**. After every power-on the FPGA is empty, and something must fill it again. On our board, a second chip does this job: the USB chip.
+
+![The PC, the USB chip, the flash and the FPGA](images/loading.svg)
+
+There are two ways to load a design:
+
+| | Only into the FPGA | Into the flash |
+|---|---|---|
+| Command | `mojo-load --ram blink.bit` | `mojo-load blink.bit` |
+| The way | PC → USB chip → FPGA | PC → USB chip → flash, then flash → USB chip → FPGA |
+| After power-off | gone | comes back by itself |
+| Good for | trying things: it is faster | a finished design |
+
+The flash cannot run the design. It only keeps a copy of the file. The circuit always works inside the FPGA.
+
+**Is a helper chip always needed?** The configuration must come from somewhere, but not always from a microcontroller. On many boards the FPGA reads a flash chip by itself at power-on. Spartan-6 can do that too, but on our board the USB chip does it. Some other FPGAs have the flash inside. See [other chips](04-other-chips.md).
 
 ## In short
 
@@ -124,6 +139,8 @@ This memory **is lost when the power goes off**. So the board has a small flash 
 | Clock parts | make the rhythm |
 | Pins | connect to the outside |
 
+**Did we see everything?** Everything you need to start. There are a few more small parts that we skipped: registers and delay lines right at the pins, for very fast signals, and a controller for big DDR memory chips, which cannot be used in our 144-pin package.
+
 The numbers and the pin map of our board are on [the board and the chip](../board/).
 
 **Want to see it yourself?** Build Blink in ISE. Then in **Processes** open **Implement Design > Place & Route** and double-click **Analyze Timing / Floorplan Design (PlanAhead)**. Look for the small column of the counter.
@@ -134,4 +151,4 @@ The numbers and the pin map of our board are on [the board and the chip](../boar
 - [Spartan-6 logic blocks, UG384](https://docs.amd.com/v/u/en-US/ug384)
 - The map: made with the `xdl` program of ISE 14.7, from the chip data and from our built Blink
 
-Next: [Blink](../blink/), our first circuit.
+Next: [other FPGAs, and CPLDs](04-other-chips.md)

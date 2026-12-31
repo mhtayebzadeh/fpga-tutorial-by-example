@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 325" width="850" height="325" font-family="DejaVu Sans, Verdana, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#cf222e"/></marker></defs>
+<rect width="850" height="325" rx="8" fill="#fff"/>
+<rect x="30" y="50" width="150" height="80" fill="#f6f8fa" stroke="#57606a" stroke-width="2" rx="8"/>
+<text x="105.0" y="87.0" font-size="16" fill="#24292f" text-anchor="middle" font-weight="bold">PC</text>
+<text x="105.0" y="107.0" font-size="12" fill="#57606a" text-anchor="middle" font-weight="normal">mojo-load</text>
+<rect x="330" y="50" width="170" height="80" fill="#ddf4ff" stroke="#0969da" stroke-width="2" rx="8"/>
+<text x="415.0" y="87.0" font-size="16" fill="#24292f" text-anchor="middle" font-weight="bold">USB chip</text>
+<text x="415.0" y="107.0" font-size="12" fill="#57606a" text-anchor="middle" font-weight="normal">a microcontroller</text>
+<rect x="650" y="50" width="170" height="80" fill="#ffebe9" stroke="#cf222e" stroke-width="2" rx="8"/>
+<text x="735.0" y="87.0" font-size="16" fill="#24292f" text-anchor="middle" font-weight="bold">FPGA</text>
+<text x="735.0" y="107.0" font-size="12" fill="#57606a" text-anchor="middle" font-weight="normal">forgets at power-off</text>
+<rect x="330" y="220" width="170" height="80" fill="#dafbe1" stroke="#1a7f37" stroke-width="2" rx="8"/>
+<text x="415.0" y="257.0" font-size="16" fill="#24292f" text-anchor="middle" font-weight="bold">Flash chip</text>
+<text x="415.0" y="277.0" font-size="12" fill="#57606a" text-anchor="middle" font-weight="normal">remembers</text>
+<polyline points="180,90 328,90" fill="none" stroke="#57606a" stroke-width="2" marker-end="url(#a)"/>
+<text x="254" y="80" font-size="13" fill="#24292f" text-anchor="middle" font-weight="normal">USB</text>
+<polyline points="500,90 648,90" fill="none" stroke="#57606a" stroke-width="2" marker-end="url(#a)"/>
+<text x="574" y="80" font-size="13" fill="#24292f" text-anchor="middle" font-weight="normal">design</text>
+<polyline points="385,130 385,218" fill="none" stroke="#57606a" stroke-width="2" marker-end="url(#a)"/>
+<text x="375" y="180" font-size="13" fill="#24292f" text-anchor="end" font-weight="normal">1. save</text>
+<polyline points="445,220 445,132" fill="none" stroke="#57606a" stroke-width="2" marker-end="url(#a)"/>
+<text x="455" y="180" font-size="13" fill="#24292f" text-anchor="start" font-weight="normal">2. read at every power-on</text>
+</svg>

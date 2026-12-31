@@ -14,11 +14,13 @@ Each folder is one project, with a tutorial and simple code.
 
 ## Start here
 
-New to FPGAs? Read these three short pages first. You do not need to write any code yet.
+New to FPGAs? Read these five short pages first. You do not need to write any code yet.
 
 1. [The history of FPGAs, and how the chips are named](intro/01-history.md)
 2. [The tools and the files](intro/02-tools.md)
 3. [What is inside an FPGA?](intro/03-inside.md)
+4. [Other FPGAs, and CPLDs](intro/04-other-chips.md)
+5. [The languages, and why we use Verilog](intro/05-languages.md)
 
 ## Projects
 
