@@ -33,6 +33,9 @@ def write_setting(number, value):
 
 
 def test_bars(on):
+    # Setting 0x13: stop the automatic brightness while the bars are on.
+    # Otherwise the camera gets confused, and the next pictures are black.
+    write_setting(0x13, 0x88 if on else 0x8F)
     # Bit 7 of setting 0x71: the camera draws bars instead of a picture.
     write_setting(0x71, 0xB5 if on else 0x35)
 
