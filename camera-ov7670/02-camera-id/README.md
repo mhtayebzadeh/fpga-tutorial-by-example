@@ -63,10 +63,10 @@ The pins in the table were chosen so that the camera fits straight into the bott
 
 1. Hold the board as in the picture, with the USB connector on the left.
 2. Put the camera into the bottom header so that `SCL` is in 80 and `RESET` is in 99. The row with `GND`, `SDA`, `HS` is the upper row.
-3. The `3.3V` and `GND` pins of the camera are now in 78 and 79. **These are normal FPGA pins. They do not give power.**
-4. So connect power with two wires: `3.3V` of the camera to `3V3` (red in the picture), and `GND` of the camera to `GND` next to `TCK` (brown). In the picture the wires are soldered to the camera.
+3. The `3.3V` and `GND` pins of the camera do **not** go into the header. The places under them are 78 and 79. These are normal FPGA pins and do not give power.
+4. Connect power with two separate wires: `3.3V` of the camera to `3V3` (red in the picture), and `GND` of the camera to `GND` next to `TCK` (brown).
 
-**Never use 78 and 79 as outputs while the camera sits there.** They touch its 3.3 V and GND, so an output would make a short circuit. Our designs do not use them, and ISE makes unused pins inputs.
+If the two power pins of your camera do reach into 78 and 79, never use 78 and 79 as outputs: that would make a short circuit. Our designs do not use them.
 
 Count the pins twice. If the camera is one place too far to the side, everything is wrong.
 
