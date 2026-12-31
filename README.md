@@ -14,8 +14,9 @@ Board: **Mojo V3** or **Mojo Plus**, with a Spartan-6 XC6SLX9 chip. The projects
 | [Serial hello](uart-hello/) | serial (UART), using modules, talking to a PC | beginner | Blink |
 | [Camera 1: test image](camera-ov7670/01-test-image/) | pixels, state machine, showing a picture on the PC | beginner | Serial hello |
 | [Camera 2: wiring and ID](camera-ov7670/02-camera-id/) | connecting a chip safely, SCCB (I2C), two-way wires | intermediate | Camera 1 |
+| [Camera 3: a real picture](camera-ov7670/03-capture/) | reading a camera, memory inside the FPGA, averaging | intermediate | Camera 2 |
 
-Coming next: getting a real picture from the OV7670 camera.
+More projects will be added here.
 
 ## What you need
 
