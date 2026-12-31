@@ -157,6 +157,31 @@ You should see 8 steps from white to black, each darker than the one before. If 
 
 </details>
 
+## Problems we had
+
+These really happened while we made this project.
+
+### The first picture was only gray noise
+
+- **What we saw:** no shapes at all, and all values near 128.
+- **The reason:** we had kept the first byte of each pixel, but this camera sends the color first and the gray second. A color value near 128 means "no color".
+- **The fix:** keep the second byte. In the code that was one number.
+- **What we learned:** look at the numbers, not only at the picture. "Everything is near 128" was the clue.
+
+### A black stripe on the left edge
+
+- **What we saw:** the first 2 columns were always black.
+- **The reason:** the sensor has some extra columns that get no light. With the normal settings, each row began a little too early and included them.
+- **The fix:** three settings (`17`, `18` and `32`) that move the beginning and the end of a row.
+
+### Black pictures after the test bars
+
+- **What we saw:** the camera worked, but later every picture was completely black, while the test bars were still perfect.
+- **How we found the reason:** we loaded the design again, which resets the camera, and the picture came back. So the wires and the lens were fine, and a setting was wrong. Short bars did no harm, but after about 20 seconds of bars it happened every time.
+- **The reason:** the camera sets its brightness automatically. While it draws the bars, this seems to go down to zero and get stuck there.
+- **The fix:** `view.py` stops the automatic brightness while the bars are on.
+- **What we learned:** first find a way to make the bug happen again. Then change one thing, and compare.
+
 ## If it does not work
 
 - **`Some bytes are missing`:** the design is not on the board, or the camera is not connected. Run the check in [part 2](../02-camera-id/).

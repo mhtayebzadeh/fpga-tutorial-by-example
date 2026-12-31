@@ -18,6 +18,8 @@ Board: **Mojo V3** or **Mojo Plus**, with a Spartan-6 XC6SLX9 chip. The projects
 
 More projects will be added here.
 
+Some tutorials have a part called **Problems we had**: real bugs, how we found them, and what we learned.
+
 ## What you need
 
 - The board and a USB cable

@@ -166,6 +166,23 @@ assign pixel = (border || square) ? 255 : ((x + y) * 2 + images * 8);
 
 </details>
 
+## Problems we had
+
+These really happened while we made this project.
+
+### Perfect in simulation, broken on the board
+
+- **What we saw:** in the simulation every pixel was correct. On the board, only about 900 of 19,200 bytes arrived. (The first version was 160 x 120 pixels, with no pause between the bytes.)
+- **How we found the reason:** we made a small design that only sends the numbers 0, 1, 2, ... and tried different speeds. The first 130 or so bytes were always fine. After that, most numbers were missing, and about 2,000 bytes per second got through at every speed. So a small buffer in the USB chip was filling up.
+- **The fix:** a pause after every byte, and a smaller picture.
+- **What we learned:** a simulation tests only what you put in it. We had simulated the FPGA, but not the USB chip.
+
+### The board stopped answering
+
+- **What we saw:** after several of these fast tests, even the loader got no answer.
+- **The reason:** too much data had made the USB chip hang. The FPGA was fine.
+- **The fix:** unplug the cable and plug it in again. After that we tested from slow to fast, not from fast to slow.
+
 ## If it does not work
 
 - **`Some bytes are missing`:** the design is not on the board, or you made it too fast. Load it again.
