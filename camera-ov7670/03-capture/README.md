@@ -58,6 +58,8 @@ wire new_byte = pclk_b && !pclk_c && hs_b;
 
 This works because our 50 MHz clock is 4 times faster than `PCLK`.
 
+`VS` needs more care. Noise from the other wires can make very short false pulses on it, so we believe it only after it has been 1 for 63 ticks. In [part 4](../04-color/) you can read how we found this out.
+
 ### 2. Making the picture smaller
 
 `column` counts the bytes from 0 to 15, again and again. That is 8 pixels. We add up their 8 gray bytes, which are in the odd columns, and divide by 8:

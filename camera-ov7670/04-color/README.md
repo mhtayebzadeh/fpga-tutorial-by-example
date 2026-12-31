@@ -117,6 +117,16 @@ WAITING -> FIND_TOP -> CAPTURE -> CHOOSE -> SENDING
    +------------ after the last row -----------+
 ```
 
+### 6. Color settings
+
+With its normal settings the camera gives very weak colors. So `view.py` first writes a list of settings:
+
+- **`B0`**: not explained in the datasheet, but it brings the colors back.
+- **White balance**: a white wall should look white in any light.
+- **Color mix** (`4F` to `54`): bigger numbers give stronger colors.
+
+The values come from the [OV7670 driver of Linux](https://github.com/torvalds/linux/blob/master/drivers/media/i2c/ov7670.c). We do not need to build the design again to change them.
+
 ## Build and run
 
 **In ISE:** open `ise/color.xise` and run **Generate Programming File**. All the steps are on the [front page](../../README.md).
@@ -152,12 +162,16 @@ The thin line on the right edge is normal, as in part 3.
 2. Make a gray picture in `view.py`, without changing the FPGA.
 3. Break it on purpose: in `view.py`, throw away every 10th packet. How does the picture look?
 
+4. Make the colors stronger: use numbers about 1.5 times as big for `4F`, `50` and `52` to `54`.
+
 <details>
 <summary>Answers</summary>
 
 1. With 5, noise counts as a change, so more rows are sent. With 60, weak changes are missed, and the picture has old rows until it is their turn.
 2. In `store_row`, do not store the color. `red` and `blue` stay at 128, which means no color.
 3. The lost rows show the old picture for a while and are then repaired.
+
+4. For example `(0x4F, 0xC0), (0x50, 0xC0), (0x52, 0x33), (0x53, 0x8D), (0x54, 0xC0)`. If you go too far, the colors look like a cartoon.
 
 </details>
 
@@ -171,6 +185,20 @@ These really happened while we made this project.
 - **The reason:** we thought the camera sends blue first. It sends red first.
 - **The fix:** swap the two in `view.py`.
 - **What we learned:** test with something you know. A gray floor looks right even when the colors are swapped.
+
+### The colors were almost gray
+
+- **What we saw:** the test bars were perfect, but in real pictures everything was nearly gray.
+- **How we found the reason:** the bars proved that the way from the camera to the PC was fine. So the camera itself gave weak colors. We added settings in small groups and took a picture of the same place after each one.
+- **The fix:** the list `COLOR_SETTINGS` in `view.py`.
+
+### The test bars broke, after we moved the camera
+
+- **What we saw:** wrong colors and mixed rows in the test bars. Real pictures were fine. The same design had worked before.
+- **How we found the reason:** first we looked at the raw bytes: correct. Then we recorded the row counter. In real pictures it always counted 480 rows. With the bars, it went back to 0 after every row.
+- **The reason:** short false pulses on `VS`. The bars make many data wires change at the same moment, and this probably disturbs the `VS` wire next to them.
+- **The fix:** believe `VS` only after it has been 1 for 63 ticks. A real pulse is thousands of ticks long. We changed part 3 in the same way.
+- **What we learned:** a wire is not perfect. And when you do not know where the error is, look at one point after another, from the start to the end.
 
 ### The USB chip hung again
 

@@ -72,7 +72,7 @@ For learning, yes. Our projects use only a little of it:
 |---|---|---|---|
 | Blink | 32 | 32 | 0 |
 | Serial hello | 91 | 106 | 0 |
-| Camera 4: color | 305 | 476 | 4 |
+| Camera 4: color | 311 | 483 | 4 |
 | **The whole chip** | **11,440** | **5,720** | **32** |
 
 ## The pins

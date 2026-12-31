@@ -16,6 +16,22 @@ import serial
 WIDTH = 80
 HEIGHT = 60
 
+# Color settings of the camera: (number, value). Without them, the colors are
+# almost gray. The values come from the OV7670 driver of Linux.
+COLOR_SETTINGS = [
+    # not explained in the datasheet, but colors are very weak without it
+    (0xB0, 0x84),
+    # white balance: a white wall should look white in any light
+    (0x43, 0x0A), (0x44, 0xF0), (0x45, 0x34), (0x46, 0x58),
+    (0x47, 0x28), (0x48, 0x3A), (0x59, 0x88), (0x5A, 0x88),
+    (0x5B, 0x44), (0x5C, 0x67), (0x5D, 0x49), (0x5E, 0x0E),
+    (0x6C, 0x0A), (0x6D, 0x55), (0x6E, 0x11), (0x6F, 0x9F),
+    (0x6A, 0x40), (0x01, 0x40), (0x02, 0x60), (0x41, 0x38),
+    # how to mix red, green and blue: bigger numbers give stronger colors
+    (0x4F, 0x80), (0x50, 0x80), (0x51, 0x00), (0x52, 0x22),
+    (0x53, 0x5E), (0x54, 0x80), (0x58, 0x9E), (0x3D, 0xC0),
+]
+
 # The gray picture has all pixels. The two color pictures have half the size.
 gray = np.zeros((HEIGHT, WIDTH), dtype=np.uint8)
 blue = np.full((HEIGHT // 2, WIDTH // 2), 128, dtype=np.uint8)   # 128 = no color
@@ -86,9 +102,12 @@ write_setting(0x17, 0x13)
 write_setting(0x18, 0x01)
 write_setting(0x32, 0xB6)
 
+for number, value in COLOR_SETTINGS:
+    write_setting(number, value)
+
 bars = False
 test_bars(bars)
-time.sleep(0.5)                       # let the camera get ready
+time.sleep(2)                         # let the camera adjust to the light
 
 command = b"F"                        # the first picture: all rows
 running = True

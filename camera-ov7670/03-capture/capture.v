@@ -52,6 +52,14 @@ module capture (
         d_a    <= cam_d;      d_b    <= d_a;
     end
 
+    // Noise from the other wires can make very short pulses on VS. A real
+    // pulse is long, so believe it only after it has been 1 for 63 ticks.
+    reg [5:0] vs_time = 0;
+    always @(posedge clk)
+        if (!vs_b)             vs_time <= 0;
+        else if (vs_time < 63) vs_time <= vs_time + 1;
+    wire new_picture = (vs_time == 63);
+
     // A byte is ready when PCLK goes from 0 to 1 inside a row.
     wire new_byte = pclk_b && !pclk_c && hs_b;
     wire row_end  = hs_c && !hs_b;
@@ -65,7 +73,7 @@ module capture (
         if (!hs_b)         column <= 0;
         else if (new_byte) column <= column + 1;
 
-        if (vs_b)          row <= 0;
+        if (new_picture)   row <= 0;
         else if (row_end)  row <= row + 1;
     end
 
@@ -151,7 +159,7 @@ module capture (
                 state <= WAITING;
             end
 
-            FIND_TOP: if (vs_b)
+            FIND_TOP: if (new_picture)
                 state <= CAPTURE;
 
             CAPTURE: if (save) begin
