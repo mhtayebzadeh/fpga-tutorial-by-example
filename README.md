@@ -64,3 +64,7 @@ The first command turns the code into a file for the FPGA. The second one loads 
 
 - `common/`: small modules shared by several projects
 - the other folders: one project each. Big projects have numbered steps inside
+
+## License
+
+[MIT](LICENSE): you can use, change and share the code freely.
