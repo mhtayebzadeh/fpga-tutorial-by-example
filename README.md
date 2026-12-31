@@ -2,9 +2,13 @@
 
 # Learn FPGA with the Mojo V3 board
 
-Simple step-by-step projects for people who are new to FPGAs. Each folder is one project with a tutorial and code.
+A step-by-step tutorial for a quick start with FPGAs. We build different examples on one real board, and every example ends with a result you can see: a blinking LED, a message on the PC, a picture from a camera.
 
-Board: **Mojo V3** or **Mojo Plus**, with a Spartan-6 XC6SLX9 chip. The projects are tested on a Mojo Plus.
+Each folder is one project, with a tutorial and simple code.
+
+**The board:** Mojo V3 or Mojo Plus, with a Spartan-6 XC6SLX9 chip. → **[Meet the board and the chip](board/)**
+
+**How it was made:** this tutorial was made with the help of AI (Claude). Every project was built and tested on a real Mojo Plus board.
 
 ## Projects
 
@@ -15,6 +19,7 @@ Board: **Mojo V3** or **Mojo Plus**, with a Spartan-6 XC6SLX9 chip. The projects
 | [Camera 1: test image](camera-ov7670/01-test-image/) | pixels, state machine, showing a picture on the PC | beginner | Serial hello |
 | [Camera 2: wiring and ID](camera-ov7670/02-camera-id/) | connecting a chip safely, SCCB (I2C), two-way wires | intermediate | Camera 1 |
 | [Camera 3: a real picture](camera-ov7670/03-capture/) | reading a camera, memory inside the FPGA, averaging | intermediate | Camera 2 |
+| [Camera 4: color](camera-ov7670/04-color/) | color, packets with a checksum, sending only what has changed | intermediate | Camera 3 |
 
 More projects will be added here.
 
