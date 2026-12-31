@@ -1,0 +1,39 @@
+# camera_id.ucf - connects the names in camera_id.v to real FPGA pins
+
+# Clock: 50 MHz
+NET "clk"    LOC = P56  | IOSTANDARD = LVTTL;
+NET "clk"    TNM_NET = clk;
+TIMESPEC TS_clk = PERIOD "clk" 50 MHz;
+
+# Link to the USB chip
+NET "cclk"   LOC = P70  | IOSTANDARD = LVTTL;
+NET "avr_tx" LOC = P55  | IOSTANDARD = LVTTL;
+NET "avr_rx" LOC = P59  | IOSTANDARD = LVTTL;
+
+# LEDs
+NET "led<0>" LOC = P134 | IOSTANDARD = LVTTL;
+NET "led<1>" LOC = P133 | IOSTANDARD = LVTTL;
+NET "led<2>" LOC = P132 | IOSTANDARD = LVTTL;
+NET "led<3>" LOC = P131 | IOSTANDARD = LVTTL;
+NET "led<4>" LOC = P127 | IOSTANDARD = LVTTL;
+NET "led<5>" LOC = P126 | IOSTANDARD = LVTTL;
+NET "led<6>" LOC = P124 | IOSTANDARD = LVTTL;
+NET "led<7>" LOC = P123 | IOSTANDARD = LVTTL;
+
+# Camera (the numbers are printed on the board, next to the header)
+NET "cam_sda"    LOC = P81  | IOSTANDARD = LVTTL | PULLUP;
+NET "cam_scl"    LOC = P80  | IOSTANDARD = LVTTL;
+NET "cam_hs"     LOC = P83  | IOSTANDARD = LVTTL | PULLDOWN;
+NET "cam_vs"     LOC = P82  | IOSTANDARD = LVTTL | PULLDOWN;
+NET "cam_mclk"   LOC = P85  | IOSTANDARD = LVTTL;
+NET "cam_pclk"   LOC = P84  | IOSTANDARD = LVTTL | PULLDOWN;
+NET "cam_d<6>"   LOC = P88  | IOSTANDARD = LVTTL | PULLDOWN;
+NET "cam_d<7>"   LOC = P87  | IOSTANDARD = LVTTL | PULLDOWN;
+NET "cam_d<4>"   LOC = P93  | IOSTANDARD = LVTTL | PULLDOWN;
+NET "cam_d<5>"   LOC = P92  | IOSTANDARD = LVTTL | PULLDOWN;
+NET "cam_d<2>"   LOC = P95  | IOSTANDARD = LVTTL | PULLDOWN;
+NET "cam_d<3>"   LOC = P94  | IOSTANDARD = LVTTL | PULLDOWN;
+NET "cam_d<0>"   LOC = P98  | IOSTANDARD = LVTTL | PULLDOWN;
+NET "cam_d<1>"   LOC = P97  | IOSTANDARD = LVTTL | PULLDOWN;
+NET "cam_pwdn"   LOC = P100 | IOSTANDARD = LVTTL;
+NET "cam_reset"  LOC = P99  | IOSTANDARD = LVTTL;

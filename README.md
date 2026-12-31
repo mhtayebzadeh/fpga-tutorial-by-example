@@ -13,8 +13,9 @@ Board: **Mojo V3** or **Mojo Plus**, with a Spartan-6 XC6SLX9 chip. The projects
 | [Blink](blink/) | clock, register, counter | beginner | nothing |
 | [Serial hello](uart-hello/) | serial (UART), using modules, talking to a PC | beginner | Blink |
 | [Camera 1: test image](camera-ov7670/01-test-image/) | pixels, state machine, showing a picture on the PC | beginner | Serial hello |
+| [Camera 2: wiring and ID](camera-ov7670/02-camera-id/) | connecting a chip safely, SCCB (I2C), two-way wires | intermediate | Camera 1 |
 
-Coming next: connecting an OV7670 camera and getting a real picture.
+Coming next: getting a real picture from the OV7670 camera.
 
 ## What you need
 
