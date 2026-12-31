@@ -12,8 +12,9 @@ Board: **Mojo V3** or **Mojo Plus**, with a Spartan-6 XC6SLX9 chip. The projects
 |---|---|---|---|
 | [Blink](blink/) | clock, register, counter | beginner | nothing |
 | [Serial hello](uart-hello/) | serial (UART), using modules, talking to a PC | beginner | Blink |
+| [Camera 1: test image](camera-ov7670/01-test-image/) | pixels, state machine, showing a picture on the PC | beginner | Serial hello |
 
-Coming next: getting a picture from an OV7670 camera.
+Coming next: connecting an OV7670 camera and getting a real picture.
 
 ## What you need
 
@@ -53,4 +54,4 @@ The first command turns the code into a file for the FPGA. The second one loads 
 ## Folders
 
 - `common/`: small modules shared by several projects
-- the other folders: one project each
+- the other folders: one project each. Big projects have numbered steps inside
