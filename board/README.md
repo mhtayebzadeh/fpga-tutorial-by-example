@@ -6,6 +6,10 @@ This is the board we use in all projects of this repository. On it we build diff
 
 You do not need to remember this page. Read it once, and come back when you need a number.
 
+![The Mojo Plus board with a camera on it](../camera-ov7670/02-camera-id/camera-on-board.jpg)
+
+In the picture: the big black chip is the FPGA, half hidden by the camera of our [camera projects](../camera-ov7670/02-camera-id/). The square chip at the upper left is the USB chip, and the small one with 8 pins next to it is the flash. The LEDs and the RESET button are on the right.
+
 ## What is on the board?
 
 ```

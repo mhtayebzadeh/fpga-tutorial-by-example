@@ -6,7 +6,7 @@ We connect the OV7670 camera, read its product number, and check that every wire
 
 **You learn:** how to connect the camera safely, how to talk to a chip with two wires (SCCB, almost the same as I2C), and how to use a wire in both directions.
 
-**You need:** the board, a USB cable, an OV7670 module **without FIFO** (18 pins), and 18 jumper wires, 10 to 20 cm long. Do [part 1](../01-test-image/) first.
+**You need:** the board, a USB cable, an OV7670 module **without FIFO** (18 pins), and jumper wires: 2 if you plug the camera into the header (way A), or 18 if you use wires for everything (way B). Do [part 1](../01-test-image/) first.
 
 ## The pins of the camera
 
@@ -39,7 +39,7 @@ mojo-load camera-ov7670/02-camera-id/build/camera_id.bin
 
 ## Step 2: connect the wires
 
-**Unplug the USB cable first.**
+**Unplug the USB cable first.** This table is for both ways:
 
 | Camera | Board | Camera | Board |
 |---|---|---|---|
@@ -53,13 +53,33 @@ mojo-load camera-ov7670/02-camera-id/build/camera_id.bin
 | `D0` | 98 | `D1` | 97 |
 | `PWDN` | 100 | `RESET` | 99 |
 
-The numbers are printed on the board, next to the header.
+The numbers are printed on the board, next to the bottom header.
 
-Look again before you plug in the USB cable:
+### Way A: plug the camera into the header (better)
+
+![The camera plugged into the bottom header, with two wires for power](camera-on-board.jpg)
+
+The pins in the table were chosen so that the camera fits straight into the bottom header. No long wires means less noise. Only the power needs two wires:
+
+1. Hold the board as in the picture, with the USB connector on the left.
+2. Put the camera into the bottom header so that `SCL` is in 80 and `RESET` is in 99. The row with `GND`, `SDA`, `HS` is the upper row.
+3. The `3.3V` and `GND` pins of the camera are now in 78 and 79. **These are normal FPGA pins. They do not give power.**
+4. So connect power with two wires: `3.3V` of the camera to `3V3` (red in the picture), and `GND` of the camera to `GND` next to `TCK` (brown). In the picture the wires are soldered to the camera.
+
+**Never use 78 and 79 as outputs while the camera sits there.** They touch its 3.3 V and GND, so an output would make a short circuit. Our designs do not use them, and ISE makes unused pins inputs.
+
+Count the pins twice. If the camera is one place too far to the side, everything is wrong.
+
+### Way B: use wires for everything
+
+Connect all 18 pins with wires from the table. Keep them as short as you can, 10 to 20 cm. The camera pins come out at the back, where left and right are mirrored, so follow the printed names.
+
+### Before you plug in the USB cable
+
+Look again:
 
 - **Nothing goes to `5V` (or `RAW`).** It is right next to `3V3` and can destroy the camera.
 - `3.3V` and `GND` of the camera are not swapped.
-- The camera pins come out at the back, where left and right are mirrored. Follow the printed names.
 
 If the camera or the board gets hot, unplug it at once.
 
@@ -165,7 +185,7 @@ In part 1 there were two states. Here the register `step` goes from 0 to 6:
 
 1. The LEDs show the product number after a check. Which LEDs are on for `76`? Work it out, then look.
 2. Setting `1C` holds the first part of the maker's number. Read it instead of the version. What do you get?
-3. Unplug the USB cable, take out the `D3` wire, plug the cable in again and run the check.
+3. (Way B only) Unplug the USB cable, take out the `D3` wire, plug the cable in again and run the check.
 
 <details>
 <summary>Answers</summary>
@@ -179,5 +199,5 @@ In part 1 there were two states. Here the register `step` goes from 0 to 6:
 ## If it does not work
 
 - **`ff ff`:** the camera does not answer. Check power, `SDA`, `SCL`, `MCLK`, `RESET` and `PWDN`. `SDA` and `SCL` are easy to swap.
-- **Number OK, but one wire has no signal:** that wire is loose or in the wrong place. Unplug the USB cable before you touch it.
+- **Number OK, but one wire has no signal:** that wire is loose or in the wrong place. In way A, check that the camera sits straight. Unplug the USB cable before you touch it.
 - **`The board does not answer`:** the design is not on the board. Repeat step 1.

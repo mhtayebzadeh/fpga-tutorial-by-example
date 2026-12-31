@@ -4,6 +4,8 @@
 
 A step-by-step tutorial for a quick start with FPGAs. We build different examples on one real board, and every example ends with a result you can see: a blinking LED, a message on the PC, a picture from a camera.
 
+![The Mojo Plus board with an OV7670 camera on it](camera-ov7670/02-camera-id/camera-on-board.jpg)
+
 Each folder is one project, with a tutorial and simple code.
 
 **The board:** Mojo V3 or Mojo Plus, with a Spartan-6 XC6SLX9 chip. → **[Meet the board and the chip](board/)**

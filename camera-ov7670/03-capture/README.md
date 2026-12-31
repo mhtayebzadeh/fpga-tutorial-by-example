@@ -189,4 +189,4 @@ These really happened while we made this project.
 - **`Some bytes are missing`:** the design is not on the board, or the camera is not connected. Run the check in [part 2](../02-camera-id/).
 - **The bars are fine, but the picture is black:** take off the lens cap and use more light.
 - **The picture is blurry:** turn the lens.
-- **Lines or dots in wrong places:** use shorter wires, above all for `PCLK` and `MCLK`.
+- **Lines or dots in wrong places:** use shorter wires, above all for `PCLK` and `MCLK`, or plug the camera straight into the header (way A in [part 2](../02-camera-id/)).
