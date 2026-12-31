@@ -10,6 +10,14 @@ Each folder is one project, with a tutorial and simple code.
 
 **How it was made:** this tutorial was made with the help of AI (Claude). Every project was built and tested on a real Mojo Plus board.
 
+## Start here
+
+New to FPGAs? Read these three short pages first. You do not need to write any code yet.
+
+1. [The history of FPGAs, and how the chips are named](intro/01-history.md)
+2. [The tools and the files](intro/02-tools.md)
+3. [What is inside an FPGA?](intro/03-inside.md)
+
 ## Projects
 
 | Project | What you learn | Level | Do this first |
@@ -62,6 +70,7 @@ The first command turns the code into a file for the FPGA. The second one loads 
 
 ## Folders
 
+- `intro/`: the introduction, without code
 - `common/`: small modules shared by several projects
 - the other folders: one project each. Big projects have numbered steps inside
 

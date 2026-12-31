@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 250" width="800" height="250" font-family="DejaVu Sans, Verdana, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#cf222e"/></marker></defs>
+<rect width="800" height="250" rx="8" fill="#fff"/>
+<text x="20" y="34" font-size="17" fill="#24292f" text-anchor="start" font-weight="bold">A logic table (LUT)</text>
+<text x="38" y="112" font-size="18" fill="#24292f" text-anchor="middle" font-weight="bold" font-family="DejaVu Sans Mono, monospace">a</text>
+<polyline points="52,106 128,106" fill="none" stroke="#57606a" stroke-width="2" marker-end="url(#a)"/>
+<text x="38" y="162" font-size="18" fill="#24292f" text-anchor="middle" font-weight="bold" font-family="DejaVu Sans Mono, monospace">b</text>
+<polyline points="52,156 128,156" fill="none" stroke="#57606a" stroke-width="2" marker-end="url(#a)"/>
+<rect x="130" y="62" width="190" height="150" fill="#ddf4ff" stroke="#0969da" stroke-width="2" rx="8"/>
+<text x="180" y="86" font-size="15" fill="#24292f" text-anchor="middle" font-weight="bold" font-family="DejaVu Sans Mono, monospace">a  b</text>
+<text x="276" y="86" font-size="15" fill="#24292f" text-anchor="middle" font-weight="bold" font-family="DejaVu Sans Mono, monospace">out</text>
+<polyline points="145,94 305,94" fill="none" stroke="#0969da" stroke-width="1"/>
+<text x="180" y="116" font-size="15" fill="#24292f" text-anchor="middle" font-weight="normal" font-family="DejaVu Sans Mono, monospace">0  0</text>
+<rect x="262" y="102" width="28" height="20" fill="#fff8c5" stroke="#bf8700" stroke-width="1" rx="3"/>
+<text x="276" y="117" font-size="15" fill="#24292f" text-anchor="middle" font-weight="bold" font-family="DejaVu Sans Mono, monospace">0</text>
+<text x="180" y="141" font-size="15" fill="#24292f" text-anchor="middle" font-weight="normal" font-family="DejaVu Sans Mono, monospace">0  1</text>
+<rect x="262" y="127" width="28" height="20" fill="#fff8c5" stroke="#bf8700" stroke-width="1" rx="3"/>
+<text x="276" y="142" font-size="15" fill="#24292f" text-anchor="middle" font-weight="bold" font-family="DejaVu Sans Mono, monospace">0</text>
+<text x="180" y="166" font-size="15" fill="#24292f" text-anchor="middle" font-weight="normal" font-family="DejaVu Sans Mono, monospace">1  0</text>
+<rect x="262" y="152" width="28" height="20" fill="#fff8c5" stroke="#bf8700" stroke-width="1" rx="3"/>
+<text x="276" y="167" font-size="15" fill="#24292f" text-anchor="middle" font-weight="bold" font-family="DejaVu Sans Mono, monospace">0</text>
+<text x="180" y="191" font-size="15" fill="#24292f" text-anchor="middle" font-weight="normal" font-family="DejaVu Sans Mono, monospace">1  1</text>
+<rect x="262" y="177" width="28" height="20" fill="#fff8c5" stroke="#bf8700" stroke-width="1" rx="3"/>
+<text x="276" y="192" font-size="15" fill="#24292f" text-anchor="middle" font-weight="bold" font-family="DejaVu Sans Mono, monospace">1</text>
+<polyline points="320,137 396,137" fill="none" stroke="#57606a" stroke-width="2" marker-end="url(#a)"/>
+<text x="425" y="142" font-size="16" fill="#24292f" text-anchor="middle" font-weight="bold" font-family="DejaVu Sans Mono, monospace">out</text>
+<text x="500" y="74" font-size="14" fill="#24292f" text-anchor="start" font-weight="bold">Other yellow numbers, other logic:</text>
+<text x="500" y="108" font-size="14" fill="#24292f" text-anchor="start" font-weight="normal" font-family="DejaVu Sans Mono, monospace">a AND b</text>
+<rect x="620" y="92" width="28" height="22" fill="#fff8c5" stroke="#bf8700" stroke-width="1" rx="3"/>
+<text x="634" y="108" font-size="15" fill="#24292f" text-anchor="middle" font-weight="bold" font-family="DejaVu Sans Mono, monospace">0</text>
+<rect x="652" y="92" width="28" height="22" fill="#fff8c5" stroke="#bf8700" stroke-width="1" rx="3"/>
+<text x="666" y="108" font-size="15" fill="#24292f" text-anchor="middle" font-weight="bold" font-family="DejaVu Sans Mono, monospace">0</text>
+<rect x="684" y="92" width="28" height="22" fill="#fff8c5" stroke="#bf8700" stroke-width="1" rx="3"/>
+<text x="698" y="108" font-size="15" fill="#24292f" text-anchor="middle" font-weight="bold" font-family="DejaVu Sans Mono, monospace">0</text>
+<rect x="716" y="92" width="28" height="22" fill="#fff8c5" stroke="#bf8700" stroke-width="1" rx="3"/>
+<text x="730" y="108" font-size="15" fill="#24292f" text-anchor="middle" font-weight="bold" font-family="DejaVu Sans Mono, monospace">1</text>
+<text x="500" y="138" font-size="14" fill="#24292f" text-anchor="start" font-weight="normal" font-family="DejaVu Sans Mono, monospace">a OR b</text>
+<rect x="620" y="122" width="28" height="22" fill="#fff8c5" stroke="#bf8700" stroke-width="1" rx="3"/>
+<text x="634" y="138" font-size="15" fill="#24292f" text-anchor="middle" font-weight="bold" font-family="DejaVu Sans Mono, monospace">0</text>
+<rect x="652" y="122" width="28" height="22" fill="#fff8c5" stroke="#bf8700" stroke-width="1" rx="3"/>
+<text x="666" y="138" font-size="15" fill="#24292f" text-anchor="middle" font-weight="bold" font-family="DejaVu Sans Mono, monospace">1</text>
+<rect x="684" y="122" width="28" height="22" fill="#fff8c5" stroke="#bf8700" stroke-width="1" rx="3"/>
+<text x="698" y="138" font-size="15" fill="#24292f" text-anchor="middle" font-weight="bold" font-family="DejaVu Sans Mono, monospace">1</text>
+<rect x="716" y="122" width="28" height="22" fill="#fff8c5" stroke="#bf8700" stroke-width="1" rx="3"/>
+<text x="730" y="138" font-size="15" fill="#24292f" text-anchor="middle" font-weight="bold" font-family="DejaVu Sans Mono, monospace">1</text>
+<text x="500" y="168" font-size="14" fill="#24292f" text-anchor="start" font-weight="normal" font-family="DejaVu Sans Mono, monospace">a XOR b</text>
+<rect x="620" y="152" width="28" height="22" fill="#fff8c5" stroke="#bf8700" stroke-width="1" rx="3"/>
+<text x="634" y="168" font-size="15" fill="#24292f" text-anchor="middle" font-weight="bold" font-family="DejaVu Sans Mono, monospace">0</text>
+<rect x="652" y="152" width="28" height="22" fill="#fff8c5" stroke="#bf8700" stroke-width="1" rx="3"/>
+<text x="666" y="168" font-size="15" fill="#24292f" text-anchor="middle" font-weight="bold" font-family="DejaVu Sans Mono, monospace">1</text>
+<rect x="684" y="152" width="28" height="22" fill="#fff8c5" stroke="#bf8700" stroke-width="1" rx="3"/>
+<text x="698" y="168" font-size="15" fill="#24292f" text-anchor="middle" font-weight="bold" font-family="DejaVu Sans Mono, monospace">1</text>
+<rect x="716" y="152" width="28" height="22" fill="#fff8c5" stroke="#bf8700" stroke-width="1" rx="3"/>
+<text x="730" y="168" font-size="15" fill="#24292f" text-anchor="middle" font-weight="bold" font-family="DejaVu Sans Mono, monospace">0</text>
+<text x="500" y="198" font-size="14" fill="#24292f" text-anchor="start" font-weight="normal" font-family="DejaVu Sans Mono, monospace">NOT a</text>
+<rect x="620" y="182" width="28" height="22" fill="#fff8c5" stroke="#bf8700" stroke-width="1" rx="3"/>
+<text x="634" y="198" font-size="15" fill="#24292f" text-anchor="middle" font-weight="bold" font-family="DejaVu Sans Mono, monospace">1</text>
+<rect x="652" y="182" width="28" height="22" fill="#fff8c5" stroke="#bf8700" stroke-width="1" rx="3"/>
+<text x="666" y="198" font-size="15" fill="#24292f" text-anchor="middle" font-weight="bold" font-family="DejaVu Sans Mono, monospace">1</text>
+<rect x="684" y="182" width="28" height="22" fill="#fff8c5" stroke="#bf8700" stroke-width="1" rx="3"/>
+<text x="698" y="198" font-size="15" fill="#24292f" text-anchor="middle" font-weight="bold" font-family="DejaVu Sans Mono, monospace">0</text>
+<rect x="716" y="182" width="28" height="22" fill="#fff8c5" stroke="#bf8700" stroke-width="1" rx="3"/>
+<text x="730" y="198" font-size="15" fill="#24292f" text-anchor="middle" font-weight="bold" font-family="DejaVu Sans Mono, monospace">0</text>
+<text x="225" y="236" font-size="12" fill="#57606a" text-anchor="middle" font-weight="normal">real ones have 6 inputs and 64 yellow cells</text>
+</svg>

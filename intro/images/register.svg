@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 250" width="800" height="250" font-family="DejaVu Sans, Verdana, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#cf222e"/></marker></defs>
+<rect width="800" height="250" rx="8" fill="#fff"/>
+<text x="20" y="34" font-size="17" fill="#24292f" text-anchor="start" font-weight="bold">A register (flip-flop)</text>
+<rect x="90" y="80" width="110" height="110" fill="#dafbe1" stroke="#1a7f37" stroke-width="2" rx="8"/>
+<text x="145" y="132" font-size="15" fill="#24292f" text-anchor="middle" font-weight="bold">1 bit</text>
+<text x="145" y="152" font-size="12" fill="#57606a" text-anchor="middle" font-weight="normal">memory</text>
+<text x="30" y="111" font-size="15" fill="#24292f" text-anchor="middle" font-weight="bold" font-family="DejaVu Sans Mono, monospace">in</text>
+<polyline points="48,106 88,106" fill="none" stroke="#57606a" stroke-width="2" marker-end="url(#a)"/>
+<text x="30" y="171" font-size="13" fill="#24292f" text-anchor="middle" font-weight="bold" font-family="DejaVu Sans Mono, monospace">clock</text>
+<polyline points="54,166 88,166" fill="none" stroke="#57606a" stroke-width="2" marker-end="url(#a)"/>
+<polyline points="200,106 238,106" fill="none" stroke="#57606a" stroke-width="2" marker-end="url(#a)"/>
+<text x="258" y="111" font-size="15" fill="#24292f" text-anchor="middle" font-weight="bold" font-family="DejaVu Sans Mono, monospace">out</text>
+<polyline points="410,56 410,212" fill="none" stroke="#cf222e" stroke-width="1" stroke-dasharray="4 4"/>
+<polyline points="490,56 490,212" fill="none" stroke="#cf222e" stroke-width="1" stroke-dasharray="4 4"/>
+<polyline points="570,56 570,212" fill="none" stroke="#cf222e" stroke-width="1" stroke-dasharray="4 4"/>
+<polyline points="650,56 650,212" fill="none" stroke="#cf222e" stroke-width="1" stroke-dasharray="4 4"/>
+<polyline points="730,56 730,212" fill="none" stroke="#cf222e" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="375" y="84" font-size="13" fill="#24292f" text-anchor="end" font-weight="normal" font-family="DejaVu Sans Mono, monospace">clock</text>
+<polyline points="390,88 410,88 410,66 450,66 450,88 490,88 490,66 530,66 530,88 570,88 570,66 610,66 610,88 650,88 650,66 690,66 690,88 730,88 730,66 750,66" fill="none" stroke="#57606a" stroke-width="2.5"/>
+<text x="375" y="138" font-size="13" fill="#24292f" text-anchor="end" font-weight="normal" font-family="DejaVu Sans Mono, monospace">in</text>
+<polyline points="390,142 455,142 455,120 540,120 540,142 592,142 592,120 625,120 625,142 750,142" fill="none" stroke="#0969da" stroke-width="2.5"/>
+<text x="375" y="192" font-size="13" fill="#24292f" text-anchor="end" font-weight="normal" font-family="DejaVu Sans Mono, monospace">out</text>
+<polyline points="390,196 493,196 493,174 573,174 573,196 750,196" fill="none" stroke="#1a7f37" stroke-width="2.5"/>
+<text x="600" y="232" font-size="12" fill="#cf222e" text-anchor="middle" font-weight="normal">red line = clock tick: only here can "out" change</text>
+<text x="608" y="160" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal">too short: missed</text>
+</svg>
