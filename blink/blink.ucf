@@ -1,0 +1,19 @@
+# blink.ucf - connects the names in blink.v to real FPGA pins
+
+# Clock: 50 MHz (tells ISE how fast the circuit must be)
+NET "clk"    LOC = P56  | IOSTANDARD = LVTTL;
+NET "clk"    TNM_NET = clk;
+TIMESPEC TS_clk = PERIOD "clk" 50 MHz;
+
+# RESET button
+NET "rst_n"  LOC = P38  | IOSTANDARD = LVTTL;
+
+# LEDs
+NET "led<0>" LOC = P134 | IOSTANDARD = LVTTL;
+NET "led<1>" LOC = P133 | IOSTANDARD = LVTTL;
+NET "led<2>" LOC = P132 | IOSTANDARD = LVTTL;
+NET "led<3>" LOC = P131 | IOSTANDARD = LVTTL;
+NET "led<4>" LOC = P127 | IOSTANDARD = LVTTL;
+NET "led<5>" LOC = P126 | IOSTANDARD = LVTTL;
+NET "led<6>" LOC = P124 | IOSTANDARD = LVTTL;
+NET "led<7>" LOC = P123 | IOSTANDARD = LVTTL;

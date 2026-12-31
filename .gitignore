@@ -1,0 +1,7 @@
+# files made by build.sh and Python
+build/
+__pycache__/
+
+# ISE makes many files next to its project: keep only the project itself
+**/ise/*
+!**/ise/*.xise
